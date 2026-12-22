@@ -1,0 +1,9 @@
+name = "internpulse"
+main = "cloudflare/worker.mjs"
+compatibility_date = "2025-09-01"
+workers_dev = true
+[[d1_databases]]
+binding = "DB"
+database_name = "internpulse"
+database_id = "b9838d48-540f-4d2a-87c6-956f8a40f72c"
+migrations_dir = "database/migrations"

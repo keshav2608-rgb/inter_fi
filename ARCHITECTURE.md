@@ -1,0 +1,10 @@
+# InternPulse
+
+GitHub Actions runs Python collection, verification and alert delivery against D1 via REST. A JavaScript module Worker handles Telegram with a native D1 binding. SQL is shared across runtimes. All timestamps are UTC ISO strings with seconds and Z. Users are private chats. Filters precede relevance ordering. Background jobs use leases, bounded work and durable delivery history. No persistent local runtime.
+
+## Runtime boundaries
+
+- The Worker accepts private Telegram messages and callbacks at POST /webhook with the Telegram secret header. GET /health reads aggregate D1 state. Each update holds a 45-second lease. A rendered reply is cached until delivery succeeds or cleanup removes it after two days. Provider acceptance followed by a lost acknowledgment can still duplicate a reply.
+- GitHub Actions serializes collection. A unique UTC slot protects each run, with one bounded workflow retry and recovery of stale locks. Source collection and application checks run sequentially with timeouts and host pacing. Batch writes bind the primary record to source aliases. Indexed canonical URLs and source IDs take precedence over conservative cross-source title and location matching. Different requisitions can still collide. A URL change invalidates verification. Closure evidence, passed deadlines and transient failures are distinct.
+- D1 preferences use a JSON document per account. Bot and alert queries share bound SQL and configurable weights in bot/query.mjs. Strict filters run before scoring. Verification requires both visible title and an application control. A stale check becomes unknown after twelve hours. Evidence is heuristic.
+- The Actions delivery job uses direct D1 REST requests, with no public ingestion route. Quiet hours defer selection. Delivery leases key on user, internship and material fields including the deadline window. Up to five attempts per revision, five matches per chat and 100 successful messages per run bound the work. Matching is recalculated each cycle. Old revisions remain for duplicate suppression. The scheduled job history is pruned after 30 days.

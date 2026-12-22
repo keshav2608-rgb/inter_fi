@@ -1,0 +1,14 @@
+.env*
+!.env.example
+.dev.vars*
+.wrangler/
+node_modules/
+__pycache__/
+*.pyc
+*.sqlite*
+.venv/
+wrangler.live.toml
+secrets.json
+
+InternPulse.zip
+InternPulse.worker.mjs

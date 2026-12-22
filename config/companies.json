@@ -1,0 +1,12 @@
+[
+  {"type":"greenhouse","board":"cloudsek","company":"CloudSEK"},
+  {"type":"greenhouse","board":"stripe","company":"Stripe","category":"Established"},
+  {"type":"greenhouse","board":"databricks","company":"Databricks"},
+  {"type":"greenhouse","board":"postman","company":"Postman"},
+  {"type":"lever","board":"revolut","company":"Revolut"},
+  {"type":"ashby","board":"openai","company":"OpenAI"},
+  {"type":"ashby","board":"notion","company":"Notion"},
+  {"type":"remoteok","board":"global"},
+  {"type":"workday","board":"micron","company":"Micron","origin":"https://micron.wd1.myworkdayjobs.com","site":"External","enabled":false},
+  {"type":"page","board":"cloudsek","company":"CloudSEK","url":"https://www.cloudsek.com/careers","enabled":false}
+]
